@@ -456,23 +456,6 @@
   </div>
 </section>
 
-<!-- SPECS -->
-<section class="section">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label" data-i18n="specs.label">Характеристики</div>
-      <h2 class="section-title" data-i18n="specs.title">Технические параметры</h2>
-      <p class="section-subtitle" data-i18n="specs.sub"></p>
-    </div>
-    <div class="specs-grid">
-      <div class="specs-table" id="specs-table"></div>
-      <div class="specs-visual">
-        <div class="specs-visual-svg" id="specs-svg"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CALCULATOR -->
 <section class="section calc-section" id="calc">
   <div class="container">
@@ -494,14 +477,37 @@
       <p class="section-subtitle" data-i18n="gallery.sub"></p>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div>
-      <div class="gallery-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div>
-      <div class="gallery-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div>
-      <div class="gallery-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div>
-      <div class="gallery-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div>
+      <button type="button" class="gallery-item" data-full="https://moskitos.com.ua/img/setki/belaya_setka_pvh_okno.jpg" data-caption="Белая сетка на ПВХ окно">
+        <img src="https://moskitos.com.ua/img/setki/belaya_setka_pvh_okno.jpg" alt="Белая сетка на ПВХ окно" loading="lazy">
+        <span class="gallery-caption">ПВХ окно · белый профиль</span>
+      </button>
+      <button type="button" class="gallery-item" data-full="https://moskitos.com.ua/img/setki/belaya_protivomoskitnaya_setka_moskitos.jpg" data-caption="Белая противомоскитная сетка Москитос">
+        <img src="https://moskitos.com.ua/img/setki/belaya_protivomoskitnaya_setka_moskitos.jpg" alt="Белая противомоскитная сетка Москитос" loading="lazy">
+        <span class="gallery-caption">Белая сетка</span>
+      </button>
+      <button type="button" class="gallery-item" data-full="https://moskitos.com.ua/img/setki/moskitnaya_setka_na_kuxniu.jpg" data-caption="Сетка на кухонное окно">
+        <img src="https://moskitos.com.ua/img/setki/moskitnaya_setka_na_kuxniu.jpg" alt="Сетка на кухонное окно" loading="lazy">
+        <span class="gallery-caption">Кухонное окно</span>
+      </button>
+      <button type="button" class="gallery-item" data-full="https://moskitos.com.ua/img/setki/setka_moskitnaya_korichnevaya_2_m.jpg" data-caption="Коричневая москитная сетка">
+        <img src="https://moskitos.com.ua/img/setki/setka_moskitnaya_korichnevaya_2_m.jpg" alt="Коричневая москитная сетка" loading="lazy">
+        <span class="gallery-caption">Коричневый профиль</span>
+      </button>
+      <button type="button" class="gallery-item" data-full="https://moskitos.com.ua/img/setki/provivomoskitnaya_setka_v_komnatu.jpg" data-caption="Сетка в комнату">
+        <img src="https://moskitos.com.ua/img/setki/provivomoskitnaya_setka_v_komnatu.jpg" alt="Сетка в комнату" loading="lazy">
+        <span class="gallery-caption">Комнатное окно</span>
+      </button>
     </div>
   </div>
 </section>
+
+<div class="gallery-lightbox" id="gallery-lightbox" aria-hidden="true">
+  <button type="button" class="gallery-lightbox-close" aria-label="Закрыть">×</button>
+  <figure class="gallery-lightbox-figure">
+    <img id="gallery-lightbox-img" src="" alt="">
+    <figcaption id="gallery-lightbox-caption"></figcaption>
+  </figure>
+</div>
 
 <!-- VIDEO -->
 <section class="section" style="background:var(--gray-50)">
@@ -558,6 +564,23 @@
         <div class="review-head"><div class="review-avatar">СА</div><div><div class="review-name">Светлана Андреева</div><div class="review-date">январь 2026</div></div></div>
         <div class="review-stars">★★★★★</div>
         <p class="review-text">Цена выше рамочной, но того стоит. На зиму не снимаем, выглядит как часть окна. Профиль антрацит идеально подошёл к оконным рамам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="specs.label">Характеристики</div>
+      <h2 class="section-title" data-i18n="specs.title">Технические параметры</h2>
+      <p class="section-subtitle" data-i18n="specs.sub"></p>
+    </div>
+    <div class="specs-grid">
+      <div class="specs-table" id="specs-table"></div>
+      <div class="specs-visual">
+        <div class="specs-visual-svg" id="specs-svg"></div>
       </div>
     </div>
   </div>
@@ -979,6 +1002,50 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script type="text/babel" src="tweaks-panel.jsx"></script>
 <script type="text/babel" src="app.jsx"></script>
+<script>
+(() => {
+  const lightbox = document.getElementById('gallery-lightbox');
+  if (!lightbox) return;
+
+  const image = document.getElementById('gallery-lightbox-img');
+  const caption = document.getElementById('gallery-lightbox-caption');
+  const closeButton = lightbox.querySelector('.gallery-lightbox-close');
+  let previousFocus = null;
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    image.removeAttribute('src');
+    image.alt = '';
+    caption.textContent = '';
+    document.body.style.overflow = '';
+    if (previousFocus) previousFocus.focus();
+  };
+
+  document.querySelectorAll('.gallery-item[data-full]').forEach(item => {
+    item.addEventListener('click', () => {
+      previousFocus = document.activeElement;
+      const img = item.querySelector('img');
+      const label = item.dataset.caption || img?.alt || '';
+      image.src = item.dataset.full;
+      image.alt = label;
+      caption.textContent = label;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
 
 </body>
 </html>
