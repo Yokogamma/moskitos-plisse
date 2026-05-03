@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plisse Landing — Responsive Preview</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;padding:24px}
+  .wrap{max-width:1700px;margin:0 auto}
+  .header{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:20px;flex-wrap:wrap}
+  .header h1{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+  .header p{color:#94a3b8;font-size:.9rem;margin-top:6px}
+  .controls{display:flex;gap:8px;align-items:center}
+  .ctrl-label{font-size:.78rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+  .ctrl-btn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:7px 14px;border-radius:7px;font-size:.85rem;cursor:pointer;font-family:inherit}
+  .ctrl-btn:hover{background:#334155}
+  .ctrl-btn.active{background:#0BA5A4;border-color:#0BA5A4;color:#fff}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1400px){.grid{grid-template-columns:1.6fr 1fr 0.7fr}}
+
+  .device{background:#1e293b;border-radius:14px;padding:14px;display:flex;flex-direction:column;border:1px solid #334155}
+  .device-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px}
+  .device-name{font-weight:700;font-size:.95rem;color:#fff}
+  .device-meta{font-size:.78rem;color:#94a3b8;font-family:'JetBrains Mono',monospace}
+  .frame-wrap{background:#000;border-radius:10px;overflow:hidden;position:relative}
+  .frame-wrap.desktop{aspect-ratio:16/10}
+  .frame-wrap.tablet{aspect-ratio:3/4;max-width:520px;margin:0 auto;width:100%}
+  .frame-wrap.mobile{aspect-ratio:9/19.5;max-width:300px;margin:0 auto;width:100%}
+  .frame-wrap iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+
+  .badge{display:inline-block;background:#0BA5A4;color:#fff;font-size:.7rem;padding:3px 8px;border-radius:30px;font-weight:600;margin-left:6px}
+  .badge.mobile{background:#F58220}
+
+  .footer-note{margin-top:30px;padding:18px 22px;background:#1e293b;border-radius:10px;border:1px solid #334155;font-size:.88rem;color:#94a3b8;line-height:1.6}
+  .footer-note strong{color:#fff}
+  .footer-note kbd{background:#334155;padding:2px 7px;border-radius:4px;font-family:inherit;font-size:.82em;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div>
+      <h1>Plisse Landing — адаптивные брейкпоинты</h1>
+      <p>Один и тот же макет на десктопе, планшете и смартфоне. <span class="badge mobile">Mobile-first</span></p>
+    </div>
+    <div class="controls">
+      <span class="ctrl-label">Секция:</span>
+      <button class="ctrl-btn active" data-anchor="" onclick="setAnchor(this,'')">Hero</button>
+      <button class="ctrl-btn" data-anchor="#calc" onclick="setAnchor(this,'#calc')">Калькулятор</button>
+      <button class="ctrl-btn" data-anchor="#types" onclick="setAnchor(this,'#types')">Виды сеток</button>
+      <button class="ctrl-btn" data-anchor="#cta" onclick="setAnchor(this,'#cta')">CTA</button>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="device">
+      <div class="device-head">
+        <div class="device-name">🖥 Desktop</div>
+        <div class="device-meta">1280 × 800</div>
+      </div>
+      <div class="frame-wrap desktop">
+        <iframe id="f-desktop" src="../Plisse Landing Page.html" title="Desktop preview"></iframe>
+      </div>
+    </div>
+
+    <div class="device">
+      <div class="device-head">
+        <div class="device-name">📱 Tablet</div>
+        <div class="device-meta">820 × 1180</div>
+      </div>
+      <div class="frame-wrap tablet">
+        <iframe id="f-tablet" src="../Plisse Landing Page.html" title="Tablet preview"></iframe>
+      </div>
+    </div>
+
+    <div class="device">
+      <div class="device-head">
+        <div class="device-name">📱 Mobile <span class="badge mobile">75% юзеров</span></div>
+        <div class="device-meta">390 × 844</div>
+      </div>
+      <div class="frame-wrap mobile">
+        <iframe id="f-mobile" src="../Plisse Landing Page.html" title="Mobile preview"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <strong>Брейкпоинты:</strong> ≤1024px (планшет — 2 колонки, нет шкалы процесса), ≤720px (мобайл — 1 колонка, бургер-меню, fixed CTA, корзина в одной колонке), ≤380px (маленький телефон — ещё компактнее).
+    <br><br>
+    <strong>Совет:</strong> для точного размера откройте <kbd>Plisse Landing Page.html</kbd> в браузере и переключите DevTools → Device Toolbar (<kbd>Cmd+Shift+M</kbd>).
+  </div>
+
+</div>
+
+<script>
+function setAnchor(btn, anchor){
+  document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['f-desktop','f-tablet','f-mobile'].forEach(id => {
+    const f = document.getElementById(id);
+    f.src = '../Plisse Landing Page.html' + anchor;
+  });
+}
+</script>
+
+</body>
+</html>
